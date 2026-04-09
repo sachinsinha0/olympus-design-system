@@ -22,13 +22,11 @@ function olympusSpacing(factor: number): string {
   if (factor >= 0 && factor < OLYMPUS_SPACING.length) {
     return `${OLYMPUS_SPACING[factor]}px`;
   }
-  // Fallback for values outside the scale (warn in dev)
-  if (process.env.NODE_ENV === 'development') {
-    console.warn(
-      `[Olympus] spacing(${factor}) is outside the design system scale (0-10). ` +
-      `Permitted values: ${OLYMPUS_SPACING.join(', ')}px`
-    );
-  }
+  // Fallback for values outside the scale
+  console.warn(
+    `[Olympus] spacing(${factor}) is outside the design system scale (0-10). ` +
+    `Permitted values: ${OLYMPUS_SPACING.join(', ')}px`
+  );
   return `${factor * 8}px`;
 }
 
@@ -202,25 +200,7 @@ declare module '@mui/material/styles' {
       snackbar: string;
       ratingActive: string;
     };
-    extended: {
-      red: typeof import('./olympusTheme')['redPalette'];
-      pink: typeof import('./olympusTheme')['pinkPalette'];
-      purple: typeof import('./olympusTheme')['purplePalette'];
-      deepPurple: typeof import('./olympusTheme')['deepPurplePalette'];
-      indigo: typeof import('./olympusTheme')['indigoPalette'];
-      blue: typeof import('./olympusTheme')['bluePalette'];
-      lightBlue: typeof import('./olympusTheme')['lightBluePalette'];
-      cyan: typeof import('./olympusTheme')['cyanPalette'];
-      teal: typeof import('./olympusTheme')['tealPalette'];
-      green: typeof import('./olympusTheme')['greenPalette'];
-      lightGreen: typeof import('./olympusTheme')['lightGreenPalette'];
-      lime: typeof import('./olympusTheme')['limePalette'];
-      yellow: typeof import('./olympusTheme')['yellowPalette'];
-      amber: typeof import('./olympusTheme')['amberPalette'];
-      orange: typeof import('./olympusTheme')['orangePalette'];
-      deepOrange: typeof import('./olympusTheme')['deepOrangePalette'];
-      blueGrey: typeof import('./olympusTheme')['blueGreyPalette'];
-    };
+    extended: Record<string, Record<string | number, string>>;
   }
   interface PaletteOptions {
     brand?: {
